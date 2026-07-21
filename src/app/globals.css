@@ -1,0 +1,86 @@
+/* Astryx Core Reset & Core Styles */
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
+@import "@astryxdesign/theme-neutral/theme.css";
+
+/* ------------------------------------------------------------------ */
+/* Tailwind-compatible layer order (keeps Astryx tokens available)    */
+/* ------------------------------------------------------------------ */
+@layer reset, theme, base, components, utilities;
+
+/* ------------------------------------------------------------------ */
+/* Global overrides for the Chamy Gaby Ads Intelligence dashboard     */
+/* ------------------------------------------------------------------ */
+:root {
+  --font-body: "Figtree", system-ui, -apple-system, sans-serif;
+  --font-heading: "Figtree", system-ui, -apple-system, sans-serif;
+  --font-code: ui-monospace, "SF Mono", "Cascadia Code", monospace;
+}
+
+body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--color-text-primary, #1a1a2e);
+  background-color: var(--color-background-page, #f5f6fa);
+}
+
+/* KPI card icon circle */
+.kpi-icon-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-element, 10px);
+  background: var(--color-background-surface, #fff);
+  color: var(--color-accent-primary, #4361ee);
+  font-size: 1.25rem;
+}
+
+/* Status badge colours */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.status-badge.active {
+  background: #d4edda;
+  color: #155724;
+}
+.status-badge.paused {
+  background: #fff3cd;
+  color: #856404;
+}
+.status-badge.ended {
+  background: #f8d7da;
+  color: #721c24;
+}
+.status-badge.draft {
+  background: #e2e3e5;
+  color: #383d41;
+}
+
+/* Change indicator */
+.change-up {
+  color: #10b981;
+}
+.change-down {
+  color: #ef4444;
+}
+
+/* Page header */
+.page-title {
+  font-family: var(--font-heading);
+  font-size: 1.625rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--color-text-primary, #1a1a2e);
+}
